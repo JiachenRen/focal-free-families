@@ -1,0 +1,325 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.92]{helvet}
+\usepackage{microtype,booktabs,xcolor}
+\setlength{\textwidth}{6.4in}
+\setlength{\textheight}{8.9in}
+\setlength{\oddsidemargin}{.05in}
+\setlength{\headheight}{25pt}
+\setlength{\headsep}{15pt}
+\setlength{\topmargin}{-36pt}
+\usepackage{fancyhdr}
+\definecolor{ink}{RGB}{48,48,82}
+\definecolor{teal}{RGB}{29,99,134}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal,
+ pdfauthor={Jiachen Ren},pdftitle={Improved exponential bounds for binary focal-free families}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Binary focal-free families}
+\fancyhead[R]{\sffamily\small\color{ink}Jiachen Ren}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height\headrulewidth\hfill}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Rk}{\operatorname{rk}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\heading}[1]{\section[#1]{\sffamily\color{ink}#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{1.6pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\small\bfseries PREPRINT\hfill 15 DECEMBER 2026}\par
+\vspace{10pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont
+Improved exponential bounds for\\binary focal-free families\par}
+\vspace{12pt}
+\noindent{\large\bfseries Jiachen Ren}\quad Southwest Petroleum University, China\\
+{\small\href{https://orcid.org/0009-0003-6606-5413}{ORCID 0009-0003-6606-5413}}
+\par\vspace{9pt}
+\noindent{\color{teal}\rule{\linewidth}{.65pt}}
+\smallskip
+
+\noindent\textbf{Abstract.}
+A binary focal family consists of a center and several other words that differ
+from it on pairwise disjoint sets of coordinates. We bound the size of families
+avoiding such a configuration. For four words we obtain an upper exponential
+rate below $0.62956$, improving the $2/3$ upper bound of Alon and Holzman.
+For $d+1$ words the redundancy rate exceeds $1.111/d$ for every fixed $d\ge3$.
+The proof converts a bound on a constant-weight code into a bound on the
+number of centers lacking nearby alternatives. A colored version gives a
+storage lower bound for answering a parity chosen after compression.
+
+\heading{Changes through a common center}
+Suppose several histories share a stored summary. An observer can inspect
+two bits of the remaining record. If a history has three alternatives, each
+disagreeing with it on one of three pairwise disjoint sets of positions, at least one
+alternative survives the two inspections. This observation raises a question.
+How large can a class of records be if no member admits such a collection of
+alternatives?
+
+Write $M_d(n)$ for the largest size of a family in $\{0,1\}^n$ containing
+no distinct $x,y_1,\ldots,y_d$ for which the sets $\supp(x+y_i)$ are pairwise
+disjoint. Addition is binary. Define the redundancy rate by
+\[
+ \rho_d=1-\limsup_{n\to\infty}\frac{\log M_d(n)}{n},
+\]
+with all logarithms to base two. Alon and Holzman~\cite[Theorem 1.3(a)]{AH}
+give $\rho_d\ge1/d$. Huang et al.~\cite[preprint, Section 4]{H} ask about
+narrowing the gap when the alphabet is fixed and the length grows.
+For four words, even the elementary estimate in Section~4 gives an upper
+rate below $0.631$. The constant-weight code bound gives the following
+improvement.
+
+\begin{theorem}\label{rates}
+For binary families one has
+\[
+ \rho_3>0.37044,\qquad \rho_d>1.111/d\quad(d\ge3),\qquad
+ \liminf_{d\to\infty}d\rho_d>1.1706.
+\]
+\end{theorem}
+Every focal family is a near-sunflower, since in each coordinate all but
+at most one word agree. The same upper bounds on size therefore apply to
+families containing no near-sunflower of the corresponding size.
+
+\newpage
+\heading{A finite bound for colored families}
+Let $A\subseteq\{0,1\}^n$ carry a random coloring $c$ such that for every
+fixed nonempty $T\subseteq A$,
+\begin{equation}\label{colors}
+ \Pr(c\text{ is constant on }T)\le1/|T|.
+\end{equation}
+Distinct deterministic colors suffice for the uncolored problem.
+Call $x$ deficient if it has no $d$ alternatives with disjoint nonempty
+changes and with $c(y_i)\ne c(x)$ for every $i$. The alternatives may
+share colors. Write $A_2(u,D,a)$ for the largest number of binary words
+of length $u$, weight $a$ and pairwise Hamming distance at least $D$.
+
+\begin{theorem}\label{transfer}
+Take integers $1\le k<d$, $u=\lfloor n/k\rfloor$, $1\le a\le u/2$ and
+$0\le l\le a$. Set $s=d-k$, $b=\lfloor(n-k(a+l))/s\rfloor$ and
+$J=A_2(u,2l+2,a)$. The expected number of deficient centers is at most
+\begin{equation}\label{bound}
+ U=\frac{k\,2^nJ}{\bin ua}
+    +s\,2^{n-b}\frac{\bin{n-ka}b}{\bin{n-k(a+l)}b}.
+\end{equation}
+In particular $M_d(n)\le U$.
+\end{theorem}
+\begin{proof}
+Divide $ku$ coordinates into $k$ groups of size $u$. In each group choose
+one uniform weight-$a$ mask for all centers, independently across groups
+and independently of the coloring. First count centers for which a mask
+fails to produce a suitable alternative.
+
+\lead{Nearby masks.} In one group, sort all pairs $(x,e)$ of a word and an
+allowed mask according to $x+e$. In each resulting bucket the words are
+distinct, as are the masks. Join two entries if their masks have distance
+at most $2l$. Let $N_i$ be the closed neighborhood of entry $i$. A partner
+of a different color is missing exactly when $N_i$ is monochromatic.
+The graph is fixed before coloring. By~\eqref{colors} the expected number
+of failures in this bucket is at most
+\[
+ \sum_i\frac1{|N_i|}\le\alpha(G)\le J ,
+\]
+where $\alpha(G)$ is the independence number of the bucket graph. For the
+Caro--Wei bound~\cite{Caro,Wei}, take a uniform ordering. The entries
+coming first in their own closed neighborhoods form an independent set
+of the indicated expected size. The last inequality follows since
+equal-weight masks have even distance.
+
+There are at most $2^n$ buckets and $\bin ua$ masks. Averaging over
+the mask and summing over the groups gives the first term of~\eqref{bound}.
+For each center succeeding in every group, choose a partner in each
+group for that same center.
+If $x+e=y+f$ is a successful match then $\supp(x+y)$ lies in the union
+of the two mask supports. The union has size at most $a+l$, since a step
+of Hamming length $2l$ replaces at most $l$ positions of $e$.
+
+\newpage
+\lead{The remaining changes.} Fix the masks and colors. The $k$ changes
+found for a successful center $x$ lie in disjoint groups. Reserve the
+unions of the matching mask supports and pad to a set $S_x$ of size
+$k(a+l)$. Every $S_x$ contains the same set $E$ of $ka$ original mask
+positions. The rest can depend on both $x$ and the coloring.
+
+Call a $b$-set $B$ private for $x$ when every word of $A$ agreeing
+with $x$ off $B$ has color $c(x)$. If $x$ is still deficient, every choice of $s$
+disjoint $b$-sets outside $S_x$ contains a private set. Otherwise one
+could complete the $d$ changes. Draw the sets as consecutive groups of
+a random permutation of the complement of $S_x$. Each is marginally
+uniform. At least $\bin{n-k(a+l)}b/s$ sets outside $S_x$ are private
+for this $x$. For $b=0$ the empty set is private and the same inequality
+holds.
+
+Now count incidences $(x,B)$ with $B$ private and disjoint from $E$,
+dropping the rest of the restriction involving $S_x$. We count all
+$x\in A$ here, without conditioning on success. For a fixed $B$,
+group words by their coordinates off $B$. Only monochromatic groups
+contribute. Each contributes at most one word in expectation by
+\eqref{colors}, and there are at most $2^{n-b}$ groups. With the original
+masks fixed this bounds the expected number of incidences by
+$2^{n-b}\bin{n-ka}b$. Dividing by the previous lower count gives the
+second term of~\eqref{bound}. The initial masks are independent of the
+colors, which justifies this last averaging.
+\end{proof}
+
+\heading{Two estimates for the code size}
+Johnson's bound~\cite[Eq.~(18)]{BSSS} uses only the average distance.
+If $l+1>a(u-a)/u$, then
+\begin{equation}\label{plotkin}
+ J\le\left\lfloor\frac{u(l+1)}{u(l+1)-a(u-a)}\right\rfloor.
+\end{equation}
+Indeed, with $c_i$ the number of codewords containing position $i$, the
+sum of distances over unordered pairs is at least $J(J-1)(l+1)$ and is
+$\sum_i c_i(J-c_i)\le J^2 a(u-a)/u$ by Cauchy--Schwarz.
+
+For the second estimate fix $0<p<1/2$, $a=\lfloor pu\rfloor$ and
+$l=\lfloor ju\rfloor$ with $0<j<p(1-p)$. Write $H$ for binary entropy.
+The constant-weight MRRW bound~\cite{MRRW}, in the form of
+\cite[preprint, Theorem 7]{CD}, gives
+\begin{equation}\label{johnson}
+ \limsup_{u\to\infty}\frac{\log J}{u}\le H(z)
+ \quad\text{if}\quad 0<z<p,\quad
+ j>\frac{p(1-p)-z(1-z)}{1+2\sqrt{z(1-z)}} .
+\end{equation}
+Here $j$ is the relative Johnson distance. Hamming distance is twice
+Johnson distance and $2l+2\ge 2ju$. To check the substitution, put
+$w=\sqrt{p(1-p)-j(1-j)}-j\ge0$. The entropy argument in that theorem
+is $(1-\sqrt{1-4w^2})/2$. The inequality in~\eqref{johnson} is
+equivalent to $w<\sqrt{z(1-z)}$, which bounds this argument by $z$.
+
+\newpage
+\heading{Evaluation of the rates}
+\begin{proof}[Proof of Theorem~\ref{rates}]
+Fix $d,k$ and take $a=\lfloor pu\rfloor$, $l/u\to j$. Let
+$t=1-p$, $v=t-j$, $\beta=v/s$ and suppose $\limsup u^{-1}\log J\le R$.
+The two terms of~\eqref{bound} and the entropy estimate for binomial
+coefficients give
+\begin{equation}\label{rate}
+ \rho_d\ge\min\left\{\frac{H(p)-R}{k},B\right\},
+ \qquad B=\beta-tH(\beta/t)+vH(\beta/v).
+\end{equation}
+Indeed $ku/n\to1$, $ka/n\to p$ and $b/n\to\beta$. The exponent of
+a sum of two positive terms is bounded by the larger of their upper
+exponents. We can always set $l=\lfloor a(u-a)/u\rfloor$ to get
+$j=p(1-p)$ and $R=0$ by~\eqref{plotkin}. The integer denominator there
+is at least one.
+
+\lead{Four and five words.} First take $d=3$, $k=1$, $p=17/240$ and
+the elementary estimate. Both entries in~\eqref{rate} exceed
+$42509/115200>0.369$. This already gives an upper exponent below $0.631$.
+For a sharper calculation use~\eqref{johnson} with $R=H(z)$ and the
+following exact decimals.
+\begin{center}
+\small
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$d$ & $k$ & $p$ & $z$ & $j$ & Both entries exceed\\
+\midrule
+3 & 1 & 0.07326 & 0.000622 & 0.06408 & 0.37044\\
+4 & 2 & 0.136 & 0.00125 & 0.109 & 0.27775\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $d=3$ the entries are about $0.37045135$ and $0.37044873$. In both
+rows the strict inequality in~\eqref{johnson} holds.
+
+\lead{Uniform estimate.} For $d\ge5$ use $k=\lfloor d/2\rfloor$ and
+the elementary estimate. Through $d=18$ use $p=0.13$ at even $d$ and
+$1000p=95,106,113,117,121,123,125$ in order at odd $d$. Both entries
+exceed $1.111/d$. For $d\ge19$ use $p=0.13$. Then $dH(p)/k\ge
+2H(p)>1.111$. Since $v=t^2$, $s\ge10$ and $d/s\ge19/10$,
+\[
+ B=\beta-\int_0^\beta\log\frac{t-x}{v-x}\,dx,\qquad
+ dB\ge\frac{19}{10}t^2\left[1-\log\left(1+\frac{10p}{9t}\right)\right]>1.111 .
+\]
+The integrand is increasing, so its value at $\beta$ suffices.
+
+\lead{Asymptotic coefficient.} Set $A=H(p)-R$ and
+$B_0=v(1+\log(v/t))$. When both are positive take $k/d\to A/(A+B_0)$.
+The integral identity gives $sB\to B_0$. Hence $\liminf d\rho_d\ge
+A+B_0$. For $(p,z,j)=(0.16,0.00111,0.125)$, \eqref{johnson} applies
+and this sum exceeds $1.1706$.
+\end{proof}
+
+\newpage
+\heading{A parity requested after compression}
+An encoder maps an arbitrary $n$-bit history $x$ to a freely readable
+$r$-bit summary and an $n$-bit binary array. A decoder then receives
+any affine subspace of dimension at most $d$ containing $x$ and any
+vector $w$. It must return $\langle w,x\rangle$ exactly with at most
+$d-1$ adaptive reads of array bits. All choices are worst case. Both the
+summary and array may be arbitrary functions of $x$.
+
+\begin{lemma}\label{application}
+For every choice of parameters in Theorem~\ref{transfer}, $2^n\le2^r U$.
+In particular, at $n=4096$ and $d=3$ two reads require at least 1,506
+summary bits.
+\end{lemma}
+\begin{proof}
+Within a summary class the arrays are distinct. Any two histories can
+share a line and some parity distinguishes them. Label each stored word
+by its history and color it by the requested parity for uniform $w$. On a
+fixed nonempty set of words, constancy has probability $2^{-D}$, where
+$D$ is the affine dimension of their labels. Since the set has at most
+$2^D$ elements, \eqref{colors} holds.
+
+Every center must be deficient for every $w$. Otherwise report the affine
+span of the center label and its $d$ alternative labels. On the path taken
+at the center the decoder misses a whole change set. The corresponding
+alternative gives the same transcript and requires the opposite answer.
+Theorem~\ref{transfer} now bounds each class by $U$. For the finite example
+take $k=1$, $a=293$ and $l=272$. Then $b=1765$ and \eqref{plotkin}
+gives $J\le284$. Substituting 284 gives $2^{1506}U/2^{4096}<2$,
+excluding every integer $r\le1505$.
+\end{proof}
+
+\lead{Verification.} The supplement gives exact rational checks. It reduces
+logarithms to $1\le x\le2$ and uses the first 64 terms of the odd-power
+series for $\ln x$ in $y=(x-1)/(x+1)$. The remainder is at most
+$2y^{129}/(129(1-y^2))$. It also tests the neighborhood counts on small
+families, including the private sets for fixed masks. The general proof is written.
+
+\lead{Acknowledgment.} The author supplied the main mathematical ideas.
+AI assisted with proofs, literature review, writing and computational checks.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AH} N.~Alon and R.~Holzman.
+\href{https://doi.org/10.1007/s11856-023-2500-1}{Near-sunflowers and focal families}.
+\emph{Israel J. Math.} \textbf{256} (2023), 21--33.
+\bibitem{BSSS} A.~E.~Brouwer, J.~B.~Shearer, N.~J.~A.~Sloane and W.~D.~Smith.
+\href{https://doi.org/10.1109/18.59932}{A new table of constant weight codes}.
+\emph{IEEE Trans. Inform. Theory} \textbf{36} (1990), 1334--1380.
+\bibitem{Caro} Y.~Caro. New results on the independence number.
+Technical report, Tel Aviv University, 1979.
+\bibitem{CD} A.~Chailloux and T.~Debris-Alazard.
+\href{https://doi.org/10.1109/TIT.2024.3476974}{New solutions to Delsarte's dual linear programs}.
+\emph{IEEE Trans. Inform. Theory} \textbf{71} (2025), 297--316.
+\href{https://arxiv.org/pdf/2405.07666v2#page=25}{arXiv:2405.07666v2}, pp.~25--26.
+\bibitem{H} X.~Huang, C.~Shangguan, X.~Zhang and Y.~Zhao.
+\href{https://doi.org/10.1016/j.jcta.2026.106193}{Focal-free uniform hypergraphs and codes}.
+\emph{J. Combin. Theory Ser. A} \textbf{223} (2026), 106193.
+\href{https://arxiv.org/pdf/2410.23611v1#page=12}{arXiv:2410.23611v1}, p.~12.
+\bibitem{MRRW} R.~J.~McEliece, E.~R.~Rodemich, H.~Rumsey, Jr. and L.~R.~Welch.
+\href{https://doi.org/10.1109/TIT.1977.1055688}{New upper bounds on the rate of a code via the Delsarte--MacWilliams inequalities}.
+\emph{IEEE Trans. Inform. Theory} \textbf{23} (1977), 157--166.
+\bibitem{Wei} V.~K.~Wei. A lower bound on the stability number of a simple graph.
+Technical Memorandum 81-11217-9, Bell Laboratories, 1981.
+\end{thebibliography}
+\endgroup
+\end{document}

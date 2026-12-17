@@ -1,0 +1,9 @@
+d=3 >0.37044, all d>=3 >1.111/d  verified
+large-d coefficient >1.1629 at p=29/200, z=0, j=4959/40000
+large-d coefficient >1.1706 at p=4/25, z=111/100000, j=1/8
+n=4096 d=3 a=293 l=272 b=1765 J<=284  storage >=1506 bits
+shell/subfamily/radius cases=3258, parity tests=101232
+n=8 k=1 b=2 colorings=33 mask tuples=28 deficient successes=8144 padded=0
+n=6 k=2 b=1 colorings=33 mask tuples=9 deficient successes=1298 padded=0
+n=5 k=2 b=0 colorings=17 mask tuples=4 deficient successes=96 padded=0
+n=7 k=1 b=1 colorings=33 mask tuples=21 deficient successes=8148 padded=3330
